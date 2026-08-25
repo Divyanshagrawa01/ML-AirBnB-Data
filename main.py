@@ -1,5 +1,6 @@
 #uvicorn main:app --reload
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 import pandas as pd
 from pydantic import BaseModel, Field
 import joblib
@@ -39,9 +40,7 @@ class Features(BaseModel):
 
 
 
-@app.get('/')
-def greet():
-    return "Hello Guyss"
+app.mount("/", StaticFiles(directory=".", html=True), name="static")
 
 
 @app.post('/predict')
